@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sum of Two Numbers</title>
+    <title>Chiranjeev Spring Calculator</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -44,29 +44,14 @@
 <body>
     <div class="container">
         <h2>Calculate Sum</h2>
-        <form id="sumForm">
+        <form action="add" method="get">
             <label for="num1">Enter First Number:</label>
             <input type="number" id="num1" name="num1" required>
             
             <label for="num2">Enter Second Number:</label>
             <input type="number" id="num2" name="num2" required>
             
-            <button type="button" onclick="calculateSum()">Submit</button>
+            <button type="submit">Submit</button>
         </form>
-        <div class="result" id="result"></div>
-    </div>
-
-    <script>
-        function calculateSum() {
-            const num1 = parseFloat(document.getElementById('num1').value);
-            const num2 = parseFloat(document.getElementById('num2').value);
-            if (!isNaN(num1) && !isNaN(num2)) {
-                const sum = num1 + num2;
-                document.getElementById('result').innerText = `The sum is: ${sum}`;
-            } else {
-                document.getElementById('result').innerText = 'Please enter valid numbers.';
-            }
-        }
-    </script>
 </body>
 </html>
