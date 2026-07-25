@@ -1,42 +1,66 @@
 package com.example.jsp;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-
-
-@RestController
+@Controller
 public class HomeController {
 
-    // @GetMapping("add")
-    // public ModelAndView add(HttpServletRequest request, HttpSession session) {
-    //     int n1 = Integer.parseInt(request.getParameter("num1"));
-    //     int n2 = Integer.parseInt(request.getParameter("num2"));
-    //     int res = n1 + n2;
-    //     session.setAttribute("res", res);
-    //     return new ModelAndView("result.jsp");
-    // }
     @GetMapping("add")
-    public ModelAndView add(@RequestParam("num1") int n1,@RequestParam("num2") int n2, ModelAndView session) {
-        // int n1 = Integer.parseInt(request.getParameter("num1"));
-        // int n2 = Integer.parseInt(request.getParameter("num2"));
-
-        System.out.println("in request param i am and model");
+    public ModelAndView add(@RequestParam("num1") int n1,
+                            @RequestParam("num2") int n2) {
         int res = n1 + n2;
-        session.addObject("res", res);
-        session.setViewName("result");
-        return session;
+        ModelAndView mav = new ModelAndView("result");
+        mav.addObject("num1", n1);
+        mav.addObject("num2", n2);
+        mav.addObject("res", res);
+        mav.addObject("operation", "Addition");
+        return mav;
     }
-    @RequestMapping(value="/", method=RequestMethod.GET)
-    public ModelAndView home() {
-        return new ModelAndView("index");
+
+    @GetMapping("subtract")
+    public String subtract(@RequestParam("num1") int n1,
+                           @RequestParam("num2") int n2,
+                           Model model) {
+        int res = n1 - n2;
+        model.addAttribute("num1", n1);
+        model.addAttribute("num2", n2);
+        model.addAttribute("res", res);
+        model.addAttribute("operation", "Subtraction");
+        return "result";
     }
-    
+
+    @GetMapping("multiply")
+    public ModelAndView multiply(@RequestParam("num1") int n1,
+                                 @RequestParam("num2") int n2) {
+        int res = n1 * n2;
+        return new ModelAndView("result")
+                .addObject("num1", n1)
+                .addObject("num2", n2)
+                .addObject("res", res)
+                .addObject("operation", "Multiplication");
+    }
+
+    @GetMapping("divide")
+    public String divide(@RequestParam("num1") int n1,
+                         @RequestParam("num2") int n2,
+                         Model model) {
+        String error = (n2 == 0) ? "Cannot divide by zero" : null;
+        int res = (n2 == 0) ? 0 : n1 / n2;
+        model.addAttribute("num1", n1);
+        model.addAttribute("num2", n2);
+        model.addAttribute("res", res);
+        model.addAttribute("operation", "Division");
+        model.addAttribute("error", error);
+        return "result";
+    }
+
+    @GetMapping("/")
+    public String home() {
+        return "index";
+    }
 }
