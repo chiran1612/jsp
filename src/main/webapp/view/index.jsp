@@ -26,6 +26,8 @@
 
             <button type="submit">Calculate</button>
         </form>
+        <hr>
+        <a href="alienForm">&#8594; Go to Alien Registration</a>
     </div>
 </body>
 </html>
