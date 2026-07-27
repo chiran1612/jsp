@@ -1,4 +1,4 @@
-package com.example.jsp;
+package com.example.jspthymeleaf;
 
 import lombok.Getter;
 import lombok.Setter;

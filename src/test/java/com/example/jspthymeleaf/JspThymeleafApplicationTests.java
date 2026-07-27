@@ -1,10 +1,10 @@
-package com.example.jsp;
+package com.example.jspthymeleaf;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class JspApplicationTests {
+class JspThymeleafApplicationTests {
 
 	@Test
 	void contextLoads() {

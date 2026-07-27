@@ -1,6 +1,5 @@
-<%@page language="java"%>
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Chiranjeev Spring Calculator</title>
     <link rel="stylesheet" href="/css/style.css">
@@ -8,8 +7,8 @@
 <body>
     <div class="container">
         <h2>Chiranjeev Spring Calculator</h2>
-        <p class="subtitle">Demonstrating Model Attributes in Spring MVC</p>
-        <form action="add" method="get">
+        <p class="subtitle">Demonstrating Model Attributes in Spring MVC with Thymeleaf</p>
+        <form th:action="@{/add}" method="get">
             <label for="num1">Enter First Number:</label>
             <input type="number" id="num1" name="num1" required>
 
@@ -27,7 +26,7 @@
             <button type="submit">Calculate</button>
         </form>
         <hr>
-        <a href="alienForm">&#8594; Go to Alien Registration</a>
+        <a th:href="@{/alienForm}">&#8594; Go to Alien Registration</a>
     </div>
 </body>
 </html>

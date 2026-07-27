@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chiranjeev Spring Calculator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Calculation Result</h2>
+        <div class="result-box">
+            <p><span class="label">Operation:</span> <span class="value" th:text="${operation}">Operation</span></p>
+            <p><span class="label">First Number:</span> <span class="value" th:text="${num1}">0</span></p>
+            <p><span class="label">Second Number:</span> <span class="value" th:text="${num2}">0</span></p>
+            <hr>
+            <th:block th:if="${not #strings.isEmpty(error)}">
+                <p class="error" th:text="${error}">error</p>
+            </th:block>
+            <th:block th:if="${#strings.isEmpty(error)}">
+                <p><span class="label">Result:</span> <span class="value result-value" th:text="${res}">0</span></p>
+            </th:block>
+        </div>
+        <a th:href="@{/}">&#8592; Back to Calculator</a>
+    </div>
+</body>
+</html>

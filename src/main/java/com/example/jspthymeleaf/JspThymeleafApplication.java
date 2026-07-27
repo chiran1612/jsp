@@ -1,13 +1,13 @@
-package com.example.jsp;
+package com.example.jspthymeleaf;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class JspApplication {
+public class JspThymeleafApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(JspApplication.class, args);
+		SpringApplication.run(JspThymeleafApplication.class, args);
 	}
 
 }
